@@ -29,6 +29,7 @@
           <th class="text-center" colspan="3">標準報酬</th>
           <th class="text-center" colspan="2">報酬月額</th>
           <th class="text-center" colspan="4">全国健康保険協会管掌健康保険料</th>
+          <th class="text-center" colspan="2">子ども・子育て支援金</th>
           <th class="text-center" colspan="4">厚生年金保険料（厚生年金基金加入員を除く）</th>
         </tr>
         <tr>
@@ -41,6 +42,8 @@
           <th class="text-center align-middle">折半額</th>
           <th class="text-center align-middle">全額<br>（介護保険２号）</th>
           <th class="text-center align-middle">折半額<br>（介護保険２号）</th>
+          <th class="text-center align-middle">全額</th>
+          <th class="text-center align-middle">折半額</th>
           <th class="text-center align-middle">全額</th>
           <th class="text-center align-middle">折半額</th>
           <th class="text-center align-middle">全額<br>（坑内員／船員）</th>
@@ -64,6 +67,8 @@
             <td class="text-end"><%= si.health_insurance.general_amount_half.to_fs(:delimited) %></td>
             <td class="text-end"><%= si.health_insurance.general_amount_care.to_fs(:delimited) %></td>
             <td class="text-end"><%= si.health_insurance.general_amount_care_half.to_fs(:delimited) %></td>
+            <td class="text-end"><%= si.health_insurance.child_and_childcare_support_amount.to_fs(:delimited) if si.health_insurance.child_and_childcare_support_amount > 0 %></td>
+            <td class="text-end"><%= si.health_insurance.child_and_childcare_support_amount_half.to_fs(:delimited) if si.health_insurance.child_and_childcare_support_amount_half > 0 %></td>
 
             <% if [0, TaxJp::INTEGER_MAX].exclude?(si.grade.pension_grade) %>
               <td class="text-end"><%= number_to_currency(si.welfare_pension.general_amount, unit: '', precision: 2) if si.welfare_pension.general_amount > 0 %></td>
