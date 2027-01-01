@@ -1,23 +1,23 @@
-<nav class="navbar navbar-expand-sm navbar-light bg-light px-2">
-  <span class="navbar-brand">TaxJP</span>
-  <ul class="navbar-nav me-auto">
-    <li class="nav-item <%= 'active' if controller_name == 'withheld_taxes' %>">
-      <%= link_to '源泉徴収税', withheld_taxes_path, class: "nav-link" %>
+<nav class="tj-nav">
+  <span class="tj-nav-brand">TaxJP</span>
+  <ul class="tj-nav-list">
+    <li class="<%= 'active' if controller_name == 'withheld_taxes' %>">
+      <%= link_to '源泉徴収税', withheld_taxes_path, class: "tj-nav-link" %>
     </li>
-    <li class="nav-item <%= 'active' if controller_name == 'bonus_withheld_taxes' %>">
-      <%= link_to '源泉徴収税（賞与）', bonus_withheld_taxes_path, class: "nav-link" %>
+    <li class="<%= 'active' if controller_name == 'bonus_withheld_taxes' %>">
+      <%= link_to '源泉徴収税（賞与）', bonus_withheld_taxes_path, class: "tj-nav-link" %>
     </li>
-    <li class="nav-item <%= 'active' if controller_name == 'social_insurances' %>">
-      <%= link_to '社会保険料', social_insurances_path, class: "nav-link" %>
+    <li class="<%= 'active' if controller_name == 'social_insurances' %>">
+      <%= link_to '社会保険料', social_insurances_path, class: "tj-nav-link" %>
     </li>
-    <li class="nav-item <%= 'active' if controller_name == 'employment_insurances' %>">
-      <%= link_to '雇用保険料', employment_insurances_path, class: "nav-link" %>
+    <li class="<%= 'active' if controller_name == 'employment_insurances' %>">
+      <%= link_to '雇用保険料', employment_insurances_path, class: "tj-nav-link" %>
     </li>
-    <li class="nav-item <%= 'active' if controller_name == 'consumption_taxes' %>">
-      <%= link_to '消費税', consumption_taxes_path, class: "nav-link" %>
+    <li class="<%= 'active' if controller_name == 'consumption_taxes' %>">
+      <%= link_to '消費税', consumption_taxes_path, class: "tj-nav-link" %>
     </li>
-    <li class="nav-item <%= 'active' if controller_name == 'depreciation_rates' %>">
-      <%= link_to '減価償却率', depreciation_rates_path, class: "nav-link" %>
+    <li class="<%= 'active' if controller_name == 'depreciation_rates' %>">
+      <%= link_to '減価償却率', depreciation_rates_path, class: "tj-nav-link" %>
     </li>
   </ul>
 </nav>
