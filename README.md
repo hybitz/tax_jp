@@ -21,7 +21,7 @@ bundle を実行
 
 ## 使い方
 
-### Rails-7.2
+### Rails-8.x
 
 routes.rb に以下の記述を追加
 
