@@ -1,0 +1,137 @@
+.taxjp {
+  margin: 0;
+  color: #212529;
+  background: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.taxjp *,
+.taxjp *::before,
+.taxjp *::after {
+  box-sizing: border-box;
+}
+
+/* ナビゲーション */
+.taxjp .tj-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  padding: .5rem;
+  background: #f8f9fa;
+}
+
+.taxjp .tj-nav-brand {
+  font-size: 1.25rem;
+}
+
+.taxjp .tj-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.taxjp .tj-nav-link {
+  display: block;
+  padding: .5rem;
+  color: #55595c;
+  text-decoration: none;
+}
+
+.taxjp .tj-nav-link:hover,
+.taxjp .tj-nav-link:focus,
+.taxjp .active .tj-nav-link {
+  color: #000;
+}
+
+.taxjp .active .tj-nav-link {
+  font-weight: bold;
+}
+
+/* 余白 */
+.taxjp .tj-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 .75rem;
+}
+
+.taxjp .tj-content {
+  padding: .5rem 1.5rem;
+}
+
+/* 検索フォーム */
+.taxjp .tj-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  margin: .5rem 0;
+}
+
+.taxjp .tj-field {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.taxjp .tj-input,
+.taxjp .tj-button {
+  padding: .375rem .75rem;
+  font: inherit;
+  border: 1px solid #ced4da;
+  border-radius: .375rem;
+  background-color: #fff;
+  color: inherit;
+}
+
+.taxjp .tj-button {
+  border-color: #0d6efd;
+  color: #0d6efd;
+  cursor: pointer;
+}
+
+.taxjp .tj-button:hover {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+/* 表 */
+.taxjp .tj-table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+}
+
+.taxjp .tj-table th,
+.taxjp .tj-table td {
+  padding: .25rem;
+  border: 1px solid #dee2e6;
+  text-align: left;
+}
+
+.taxjp .tj-table thead th {
+  vertical-align: bottom;
+}
+
+.taxjp .tj-table tbody tr:nth-child(odd) {
+  background-color: #f2f2f2;
+}
+
+.taxjp .tj-table tbody tr:hover {
+  background-color: #ececec;
+}
+
+.taxjp .tj-table .tj-center {
+  text-align: center;
+}
+
+.taxjp .tj-table .tj-right {
+  text-align: right;
+}
+
+.taxjp .tj-table .tj-middle {
+  vertical-align: middle;
+}

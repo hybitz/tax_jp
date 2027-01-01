@@ -1,80 +1,76 @@
-<div class="container">
-  <%= form_with model: @finder, url: {action: 'index'}, method: 'get', class: 'row', local: true do |f| %>
-    <div class="col-auto my-auto">
+<div class="tj-container">
+  <%= form_with model: @finder, url: {action: 'index'}, method: 'get', class: 'tj-form', local: true do |f| %>
+    <div>
       <%= f.t_date_field :from %>
     </div>
-    <div class="col-auto my-auto">
-      <div class="input-group">
-        <div class="col-auto my-auto">
-          <label for="finder_prefecture_code" class="col-form-label me-2">都道府県</label>
-        </div>
-        <%= f.collection_select :prefecture_code, TaxJp::Prefecture.all, :code, :name, {}, class: 'form-select' %>
-      </div>
+    <div class="tj-field">
+      <label for="finder_prefecture_code">都道府県</label>
+      <%= f.collection_select :prefecture_code, TaxJp::Prefecture.all, :code, :name, {}, class: 'tj-input' %>
     </div>
-    <div class="col-auto my-auto">
-      <%= f.submit '表示', class: 'btn btn-outline-primary' %>
+    <div>
+      <%= f.submit '表示', class: 'tj-button' %>
     </div>
   <% end %>
 </div>
 <% if @social_insurances %>
-  <div class="py-2 px-4">
+  <div class="tj-content">
     <div>
       <span><%= @social_insurances.first.valid_from %></span>
       <span>～</span>
       <span><%= @social_insurances.first.valid_until %></span>
     </div>
-    <table class="table table-striped table-bordered table-hover table-sm">
-      <thead class="thead-light">
+    <table class="tj-table">
+      <thead>
         <tr>
-          <th class="text-center" colspan="3">標準報酬</th>
-          <th class="text-center" colspan="2">報酬月額</th>
-          <th class="text-center" colspan="4">全国健康保険協会管掌健康保険料</th>
-          <th class="text-center" colspan="2">子ども・子育て支援金</th>
-          <th class="text-center" colspan="4">厚生年金保険料（厚生年金基金加入員を除く）</th>
+          <th class="tj-center" colspan="3">標準報酬</th>
+          <th class="tj-center" colspan="2">報酬月額</th>
+          <th class="tj-center" colspan="4">全国健康保険協会管掌健康保険料</th>
+          <th class="tj-center" colspan="2">子ども・子育て支援金</th>
+          <th class="tj-center" colspan="4">厚生年金保険料（厚生年金基金加入員を除く）</th>
         </tr>
         <tr>
-          <th class="text-center align-middle">等級</th>
-          <th class="text-center align-middle">月額</th>
-          <th class="text-center align-middle">日額</th>
-          <th class="text-center align-middle">円以上</th>
-          <th class="text-center align-middle">円未満</th>
-          <th class="text-center align-middle">全額</th>
-          <th class="text-center align-middle">折半額</th>
-          <th class="text-center align-middle">全額<br>（介護保険２号）</th>
-          <th class="text-center align-middle">折半額<br>（介護保険２号）</th>
-          <th class="text-center align-middle">全額</th>
-          <th class="text-center align-middle">折半額</th>
-          <th class="text-center align-middle">全額</th>
-          <th class="text-center align-middle">折半額</th>
-          <th class="text-center align-middle">全額<br>（坑内員／船員）</th>
-          <th class="text-center align-middle">折半額<br>（坑内員／船員）</th>
+          <th class="tj-center tj-middle">等級</th>
+          <th class="tj-center tj-middle">月額</th>
+          <th class="tj-center tj-middle">日額</th>
+          <th class="tj-center tj-middle">円以上</th>
+          <th class="tj-center tj-middle">円未満</th>
+          <th class="tj-center tj-middle">全額</th>
+          <th class="tj-center tj-middle">折半額</th>
+          <th class="tj-center tj-middle">全額<br>（介護保険２号）</th>
+          <th class="tj-center tj-middle">折半額<br>（介護保険２号）</th>
+          <th class="tj-center tj-middle">全額</th>
+          <th class="tj-center tj-middle">折半額</th>
+          <th class="tj-center tj-middle">全額</th>
+          <th class="tj-center tj-middle">折半額</th>
+          <th class="tj-center tj-middle">全額<br>（坑内員／船員）</th>
+          <th class="tj-center tj-middle">折半額<br>（坑内員／船員）</th>
         </tr>
       </thead>
       <tbody>
         <% @social_insurances.each do |si| %>
           <tr>
             <% if [0, TaxJp::INTEGER_MAX].exclude?(si.grade.pension_grade) %>
-              <td class="text-center"><%= si.grade.grade %>(<%= si.grade.pension_grade %>)</td>
+              <td class="tj-center"><%= si.grade.grade %>(<%= si.grade.pension_grade %>)</td>
             <% else %>
-              <td class="text-center"><%= si.grade.grade %></td>
+              <td class="tj-center"><%= si.grade.grade %></td>
             <% end %>
 
-            <td class="text-end"><%= si.grade.monthly_standard.to_fs(:delimited) %></td>
-            <td class="text-end"><%= si.grade.daily_standard.to_fs(:delimited) %></td>
-            <td class="text-end"><%= si.grade.salary_from.to_fs(:delimited) %></td>
-            <td class="text-end"><%= si.grade.salary_to.to_fs(:delimited) if si.grade.salary_to < TaxJp::INTEGER_MAX %></td>
-            <td class="text-end"><%= si.health_insurance.general_amount.to_fs(:delimited) %></td>
-            <td class="text-end"><%= si.health_insurance.general_amount_half.to_fs(:delimited) %></td>
-            <td class="text-end"><%= si.health_insurance.general_amount_care.to_fs(:delimited) %></td>
-            <td class="text-end"><%= si.health_insurance.general_amount_care_half.to_fs(:delimited) %></td>
-            <td class="text-end"><%= si.health_insurance.child_and_childcare_support_amount.to_fs(:delimited) if si.health_insurance.child_and_childcare_support_amount > 0 %></td>
-            <td class="text-end"><%= si.health_insurance.child_and_childcare_support_amount_half.to_fs(:delimited) if si.health_insurance.child_and_childcare_support_amount_half > 0 %></td>
+            <td class="tj-right"><%= si.grade.monthly_standard.to_fs(:delimited) %></td>
+            <td class="tj-right"><%= si.grade.daily_standard.to_fs(:delimited) %></td>
+            <td class="tj-right"><%= si.grade.salary_from.to_fs(:delimited) %></td>
+            <td class="tj-right"><%= si.grade.salary_to.to_fs(:delimited) if si.grade.salary_to < TaxJp::INTEGER_MAX %></td>
+            <td class="tj-right"><%= si.health_insurance.general_amount.to_fs(:delimited) %></td>
+            <td class="tj-right"><%= si.health_insurance.general_amount_half.to_fs(:delimited) %></td>
+            <td class="tj-right"><%= si.health_insurance.general_amount_care.to_fs(:delimited) %></td>
+            <td class="tj-right"><%= si.health_insurance.general_amount_care_half.to_fs(:delimited) %></td>
+            <td class="tj-right"><%= si.health_insurance.child_and_childcare_support_amount.to_fs(:delimited) if si.health_insurance.child_and_childcare_support_amount > 0 %></td>
+            <td class="tj-right"><%= si.health_insurance.child_and_childcare_support_amount_half.to_fs(:delimited) if si.health_insurance.child_and_childcare_support_amount_half > 0 %></td>
 
             <% if [0, TaxJp::INTEGER_MAX].exclude?(si.grade.pension_grade) %>
-              <td class="text-end"><%= number_to_currency(si.welfare_pension.general_amount, unit: '', precision: 2) if si.welfare_pension.general_amount > 0 %></td>
-              <td class="text-end"><%= number_to_currency(si.welfare_pension.general_amount_half, unit: '', precision: 2) if si.welfare_pension.general_amount_half > 0 %></td>
-              <td class="text-end"><%= number_to_currency(si.welfare_pension.particular_amount, unit: '', precision: 2) if si.welfare_pension.particular_amount > 0 %></td>
-              <td class="text-end"><%= number_to_currency(si.welfare_pension.particular_amount_half, unit: '', precision: 2) if si.welfare_pension.particular_amount_half > 0 %></td>
+              <td class="tj-right"><%= number_to_currency(si.welfare_pension.general_amount, unit: '', precision: 2) if si.welfare_pension.general_amount > 0 %></td>
+              <td class="tj-right"><%= number_to_currency(si.welfare_pension.general_amount_half, unit: '', precision: 2) if si.welfare_pension.general_amount_half > 0 %></td>
+              <td class="tj-right"><%= number_to_currency(si.welfare_pension.particular_amount, unit: '', precision: 2) if si.welfare_pension.particular_amount > 0 %></td>
+              <td class="tj-right"><%= number_to_currency(si.welfare_pension.particular_amount_half, unit: '', precision: 2) if si.welfare_pension.particular_amount_half > 0 %></td>
             <% else %>
               <td></td>
               <td></td>

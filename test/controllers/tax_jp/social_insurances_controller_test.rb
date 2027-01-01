@@ -4,10 +4,6 @@ module TaxJp
   class SocialInsurancesControllerTest < ActionDispatch::IntegrationTest
     include Engine.routes.url_helpers
 
-    # ダミーアプリには sassc がなくレイアウトのSCSSをコンパイルできないため、本文のみ検証する
-    setup { TaxJp::SocialInsurancesController.layout false }
-    teardown { TaxJp::SocialInsurancesController.layout 'tax_jp/application' }
-
     def test_子ども子育て支援金を表示する
       get social_insurances_url, params: {commit: '表示', finder: {from: '2026-04-01', prefecture_code: '13'}}
 
